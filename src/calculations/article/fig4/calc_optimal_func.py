@@ -2,7 +2,7 @@ import numpy as np
 from tqdm import tqdm
 from src.algorithm.other_tools import get_U0_ideal, exact_evolution, generalized_fidelity
 from src.algorithm.algorithm_fun import one_iteration_order2
-from src.y_operator.construct_U0 import construct_U0k
+from src.y_operator.construct_U0 import construct_U0
 from src.y_operator.construct_Y import construct_Y_A, construct_Y_B
 from src.y_operator.config import YOperatorConfig, YOperatorDerived, build_derived
 from dataclasses import replace
@@ -26,18 +26,13 @@ def calc_optimal_om(cfg: YOperatorConfig, om_left_MHz, om_right_MHz, rho_elmotA_
         params_om = build_derived(cfg_om)
 
         # EVOLUTION PROCESS
-        U01 = construct_U0k(replace(params_om, xi=0.0), params_om.tau)
-        YA1 = construct_Y_A(replace(params_om, xi=0.0), 0.0, params_om.tau)
-        YB1 = construct_Y_B(replace(params_om, xi=0.0), 0.0, params_om.tau)
-
-        U02 = construct_U0k(params_om, params_om.tau)
-        YA2 = construct_Y_A(params_om, params_om.tau, 2 * params_om.tau)
-        YB2 = construct_Y_B(params_om, params_om.tau, 2 * params_om.tau)
+        U0 = construct_U0(params_om, 2 * params_om.tau)
+        YA = construct_Y_A(params_om, 0.0, 2 * params_om.tau)
+        YB = construct_Y_B(params_om, 0.0, 2 * params_om.tau)
 
         # print('================================')
         # print('F(rho_el_T0,rho_ideal0) = ', generalized_fidelity(rho_el_T0, rho_ideal0))
-        rho_elmotA_T, rho_elmotB_T, rho_el_T, rho_T_A, rho_T_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U01, YA1, YB1)
-        rho_elmotA_T, rho_elmotB_T, rho_el_T, rho_T_A, rho_T_B = one_iteration_order2(rho_elmotA_T, rho_elmotB_T, rho_el_T, rho_T_A, rho_T_B, U02, YA2, YB2)
+        rho_elmotA_T, rho_elmotB_T, rho_el_T, rho_T_A, rho_T_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U0, YA, YB)
         rho_el_T /= np.trace(rho_el_T)
         # print('F(rho_el_T0,rho_ideal0) = ', generalized_fidelity(rho_el_T0, rho_ideal0))
         # print('================================')

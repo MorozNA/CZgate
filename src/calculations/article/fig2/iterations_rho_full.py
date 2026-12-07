@@ -10,11 +10,11 @@ from src.y_operator.config import YOperatorConfig, build_derived
 temperature0 = 1e-6
 n = 30
 iterations = 30
-waist_um = 2
+waist_um = 1.5
 temp_name = 1
 Q_INT_FLAG = True
-W_INT_FLAG = False
-path = f'data/w{waist_um}/data_b/'
+W_INT_FLAG = True
+path = f'data/w{waist_um}/data_a/'
 
 
 # configuration parameters

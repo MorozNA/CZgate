@@ -19,7 +19,7 @@ plt.rcParams.update({
     "figure.dpi": 300,
 })
 
-waist_um = 2
+waist_um = 1.5
 path_save = f"data/w{waist_um}/"
 # -----------------------------
 # Helper function to load panel data
@@ -102,9 +102,9 @@ def plot_panel(ax, effect_name, panel_label,
         )
 
     ax.set_xlim([-0.75, 30.75])
-    ax.set_ylim([-0.001, 0.036])
+    ax.set_ylim([-0.001, 0.044])
     ax.set_xticks([0, 10, 20, 30])
-    ax.set_yticks([0.00, 0.01, 0.02, 0.03])
+    ax.set_yticks([0.00, 0.01, 0.02, 0.03, 0.04])
     ax.tick_params(direction="in", which="both", top=True, right=True)
     ax.grid(True, linestyle=":", linewidth=0.5, alpha=0.35)
 

@@ -3,20 +3,20 @@ import numpy as np
 from src.algorithm.other_tools import get_U0_ideal, exact_evolution, get_rho_T0, generalized_fidelity
 from calc_optimal_func import calc_optimal_om
 from src.algorithm.algorithm_fun import one_iteration_order2
-from src.y_operator.construct_U0 import construct_U0k
+from src.y_operator.construct_U0 import construct_U0
 from src.y_operator.construct_Y import construct_Y_A, construct_Y_B
 from src.y_operator.config import YOperatorConfig, build_derived
 from dataclasses import replace
 
 
 # calculation parameters
-T_muK = 5
+T_muK = 1
 temperature0 = T_muK * 1e-6
-n = 200
-waist_um = 2
+n = 50
+waist_um = 1.5
 om_left_MHz = 2.4
 om_right_MHz = 15
-num_of_iter = 50
+num_of_iter = 30
 path = f'data/w{waist_um}/T{T_muK}/n{n}/om_{om_left_MHz}_{om_right_MHz}/'
 os.makedirs(path, exist_ok=True)
 num_omegas = 600
@@ -60,16 +60,12 @@ if num_of_iter > 1:
     cfg_iter = replace(cfg_iter, om_hz=float(om0))
     params_iter = build_derived(cfg_iter)
     U0_ideal = get_U0_ideal(params_iter)
-    U01 = construct_U0k(replace(params_iter, xi=0.0), params_iter.tau)
-    YA1 = construct_Y_A(replace(params_iter, xi=0.0), 0.0, params_iter.tau)
-    YB1 = construct_Y_B(replace(params_iter, xi=0.0), 0.0, params_iter.tau)
-    U02 = construct_U0k(params_iter, params_iter.tau)
-    YA2 = construct_Y_A(params_iter, params_iter.tau, 2 * params_iter.tau)
-    YB2 = construct_Y_B(params_iter, params_iter.tau, 2 * params_iter.tau)
+    U0 = construct_U0(params_iter, 2 * params_iter.tau)
+    YA = construct_Y_A(params_iter, 0.0, 2 * params_iter.tau)
+    YB = construct_Y_B(params_iter, 0.0, 2 * params_iter.tau)
     for i in range(num_of_iter-1):
         print('iter = ', i + 1, '\n')
-        rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U01, YA1, YB1)
-        rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U02, YA2, YB2)
+        rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U0, YA, YB)
         rho_elmotA_T0 /= np.trace(rho_elmotA_T0)
         rho_elmotB_T0 /= np.trace(rho_elmotB_T0)
         rho_el_T0 /= np.trace(rho_el_T0)

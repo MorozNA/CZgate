@@ -30,8 +30,8 @@ def load_pg(path, ind_list):
     return tau_list, f_pg_list, opt_ind_list
 
 # load data
-tau_cold, fpg_cold, opt_cold = load_pg('data/w2/T1/n50/om_2.4_15/', ind_list)
-tau_hot,  fpg_hot,  opt_hot  = load_pg('data/w2/T5/n200/om_2.4_15/', ind_list)
+tau_cold, fpg_cold, opt_cold = load_pg('data/w1.5/T1/n50/om_2.4_15/', ind_list)
+tau_hot,  fpg_hot,  opt_hot  = load_pg('data/w1.5/T5/n200/om_2.4_15/', ind_list)
 
 fig, ax = plt.subplots(figsize=(3.4, 2.4), constrained_layout=True)
 
@@ -123,14 +123,14 @@ for i, N in enumerate(ind_list):
 # ----- axes & legend -----
 ax.set_xlabel(r'$2\tau$ (ns)')
 ax.set_ylabel(r'$f_N$')
-ax.set_ylim(0.982, 1.002)
+ax.set_ylim(0.978, 1.002)
 
 xmin = xmin_all
 xmax = xmax_all
 margin = 0.03 * (xmax - xmin)
 ax.set_xlim(xmin - margin, xmax + margin)
 
-ax.set_yticks(np.linspace(0.985, 1.000, 4))
+ax.set_yticks([0.980, 0.985, 0.990, 1.000])
 ax.grid(True, linestyle=':', linewidth=0.6, alpha=0.8)
 ax.tick_params(direction="in", which="both", top=True, right=True)
 
@@ -145,6 +145,6 @@ ax.legend(
     handlelength=2.0
 )
 
-fig.savefig("data/w2/figure4.pdf", bbox_inches="tight", facecolor="white")
-fig.savefig("data/w2/figure4.png", dpi=300, bbox_inches="tight", facecolor="white")
+fig.savefig("data/w1.5/figure4.pdf", bbox_inches="tight", facecolor="white")
+fig.savefig("data/w1.5/figure4.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.show()

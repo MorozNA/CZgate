@@ -4,7 +4,7 @@ from tqdm import tqdm
 from linear_regression import fit_temperature
 from src.algorithm.other_tools import get_rho_T0
 from src.algorithm.algorithm_fun import one_iteration_order2
-from src.y_operator.construct_U0 import construct_U0k
+from src.y_operator.construct_U0 import construct_U0
 from src.y_operator.construct_Y import construct_Y_A, construct_Y_B
 from src.y_operator.config import YOperatorConfig, build_derived
 from dataclasses import replace
@@ -14,7 +14,7 @@ from dataclasses import replace
 T_muK = 1
 n = 250
 iterations = 200
-waist_um = 2
+waist_um = 1.5
 
 path = f"data/w{waist_um:g}/T{T_muK}/n{n}/"
 os.makedirs(path, exist_ok=True)
@@ -52,12 +52,9 @@ rho_ideal = np.copy(rho_S0)
 
 
 # EVOLUTION OPERATORS
-U01 = construct_U0k(replace(params, xi=0.0), params.tau)
-YA1 = construct_Y_A(replace(params, xi=0.0), 0.0, params.tau)
-YB1 = construct_Y_B(replace(params, xi=0.0), 0.0, params.tau)
-U02 = construct_U0k(params, params.tau)
-YA2 = construct_Y_A(params, params.tau, 2 * params.tau)
-YB2 = construct_Y_B(params, params.tau, 2 * params.tau)
+U0 = construct_U0(params, 2 * params.tau)
+YA = construct_Y_A(params, 0.0, 2 * params.tau)
+YB = construct_Y_B(params, 0.0, 2 * params.tau)
 n_operator = np.diag(np.arange(0, params.n))
 
 
@@ -69,8 +66,7 @@ fitted_density_matrices = np.zeros((iterations, params.n), dtype=float)
 
 
 for i in tqdm(range(iterations)):
-    rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U01, YA1, YB1)
-    rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U02, YA2, YB2)
+    rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B = one_iteration_order2(rho_elmotA_T0, rho_elmotB_T0, rho_el_T0, rho_T0_A, rho_T0_B, U0, YA, YB)
     rho_elmotA_T0 /= np.trace(rho_elmotA_T0)
     rho_elmotB_T0 /= np.trace(rho_elmotB_T0)
     rho_el_T0 /= np.trace(rho_el_T0)

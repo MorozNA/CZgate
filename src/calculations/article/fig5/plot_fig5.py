@@ -31,7 +31,7 @@ plt.rcParams.update({
 # ------------------------------------------------------------
 T_muK = 1
 n = 250
-waist_um = 2
+waist_um = 1.5
 path = f"data/w{waist_um:g}/T{T_muK}/n{n}/"
 
 Q_INT_FLAG = True
