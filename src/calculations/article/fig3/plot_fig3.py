@@ -13,7 +13,7 @@ plt.rcParams.update({
     "figure.dpi": 300,
 })
 
-path = 'data/w1.5/'
+path = 'data/tau/w1.5/'
 fidelity1 = np.loadtxt(path + 'fidelity_1.txt')
 fidelity3 = np.loadtxt(path + 'fidelity_3.txt')
 fidelity5 = np.loadtxt(path + 'fidelity_5.txt')

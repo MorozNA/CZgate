@@ -20,7 +20,7 @@ plt.rcParams.update({
 })
 
 waist_um = 1.5
-path_save = f"data/w{waist_um}/"
+path_save = f"data/tau/w{waist_um}/"
 # -----------------------------
 # Helper function to load panel data
 # -----------------------------
