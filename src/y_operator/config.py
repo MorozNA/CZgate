@@ -73,9 +73,10 @@ def build_derived(cfg: YOperatorConfig) -> YOperatorDerived:
     DELTA_a = 2 * np.pi * cfg.DELTA_a_hz
 
     z_r1 = np.pi * cfg.w01 ** 2 / cfg.lambd_1
-    z_r2 = np.pi * cfg.w02 ** 2 / cfg.lambd_2
+    z_r2 = - np.pi * cfg.w02 ** 2 / cfg.lambd_2
     p0z = np.sqrt(HBAR * M * OM_small / 2.0)  # kg * m / s; coeff '2' here changes momentum matrices
-    Z_ast = 2 * z_r1 * z_r2 / (z_r1 + z_r2)
+    K = 1.0 / z_r1 + 1.0 / z_r2
+    Z_ast = 2.0 / K if K != 0.0 else np.inf
 
     z_ij = np.zeros((3, 3), dtype=complex)
     z_ij[0, 0] = 1 / z_r1 ** 2
@@ -91,7 +92,7 @@ def build_derived(cfg: YOperatorConfig) -> YOperatorDerived:
     x_ij[2, 1] = x_ij[1, 2]
     x_ij[2, 2] = 1 / cfg.w01 ** 2
 
-    q = 2 * np.pi * (1 / cfg.lambd_2 - 1 / cfg.lambd_1)
+    q = 2 * np.pi * (1 / cfg.lambd_1 - 1 / cfg.lambd_2)
 
     if cfg.delta_rydberg_hz is not None:
         delta_rydberg = 2 * np.pi * cfg.delta_rydberg_hz

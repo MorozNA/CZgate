@@ -14,7 +14,7 @@ waist_um = 1.5
 temp_name = 1
 Q_INT_FLAG = True
 W_INT_FLAG = True
-path = f'data/w{waist_um}/data_a/'
+path = f'data/tau/w{waist_um}/data_a/'
 
 
 # configuration parameters
