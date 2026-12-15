@@ -212,6 +212,6 @@ ax_ins.add_artist(leg1)
 # ------------------------------------------------------------
 # Save
 # ------------------------------------------------------------
-fig.savefig(path + f"distribution_T{T_muK}_hist_with_inset.pdf", bbox_inches="tight")
-fig.savefig(path + f"distribution_T{T_muK}_hist_with_inset.png", bbox_inches="tight")
+fig.savefig(path + f"fig5_T{T_muK}_hist_with_inset.pdf", bbox_inches="tight")
+fig.savefig(path + f"fig5_T{T_muK}_hist_with_inset.png", bbox_inches="tight")
 plt.show()

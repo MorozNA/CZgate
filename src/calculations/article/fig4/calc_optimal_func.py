@@ -50,6 +50,10 @@ def calc_optimal_om(cfg: YOperatorConfig, om_left_MHz, om_right_MHz, rho_elmotA_
         tau_list.append(params_om.tau)
         fidelities.append(generalized_fidelity(rho_el_T, rho_ideal))
 
+        # SAVE INTERMEDIATE RESULTS
+        with open(path + f'progress_{num_of_iter}.txt', 'w' if len(fidelities) == 1 else 'a') as f:
+            print(om, params_om.tau, fidelities[-1], file=f)
+
 
     np.savetxt(path + f'fidelities_{num_of_iter}.txt', fidelities, fmt='%.18f')
     np.savetxt(path + f'omegas_{num_of_iter}.txt', om_list, fmt='%.18f')

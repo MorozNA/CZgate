@@ -141,7 +141,7 @@ ax.legend(
     [plt.Line2D([], [], color=cold_color, lw=0.9, alpha=0.0),
      plt.Line2D([], [], color=hot_color,  lw=0.9, alpha=0.0)],
     [r'$T = 1~\mu\mathrm{K}$', r'$T = 5~\mu\mathrm{K}$'],
-    loc="lower left", frameon=True, bbox_to_anchor=(0.21, 0.003),
+    loc="lower left", frameon=True, bbox_to_anchor=(0.18, 0.008),
     handlelength=2.0
 )
 

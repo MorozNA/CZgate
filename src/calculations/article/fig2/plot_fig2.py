@@ -101,8 +101,8 @@ def plot_panel(ax, effect_name, panel_label,
             zorder=zord[i],  # keep special zorder if you want
         )
 
-    ax.set_xlim([-0.75, 30.75])
-    ax.set_ylim([-0.001, 0.044])
+    ax.set_xlim([-1, 31])
+    ax.set_ylim([-0.0015, 0.0415])
     ax.set_xticks([0, 10, 20, 30])
     ax.set_yticks([0.00, 0.01, 0.02, 0.03, 0.04])
     ax.tick_params(direction="in", which="both", top=True, right=True)
