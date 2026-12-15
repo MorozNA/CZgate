@@ -145,6 +145,6 @@ ax.legend(
     handlelength=2.0
 )
 
-fig.savefig("data/tau/w1.5/figure4.pdf", bbox_inches="tight", facecolor="white")
-fig.savefig("data/tau/w1.5/figure4.png", dpi=300, bbox_inches="tight", facecolor="white")
+fig.savefig("data/tau/w1.5/fig4.pdf", bbox_inches="tight", facecolor="white")
+fig.savefig("data/tau/w1.5/fig4.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.show()

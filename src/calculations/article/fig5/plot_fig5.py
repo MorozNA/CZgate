@@ -61,7 +61,7 @@ dms = np.loadtxt(path + f"dm_diags_T{T_muK}.txt")
 n_averages = np.loadtxt(path + f"n_avg_T{int(T_muK)}.txt")
 temps_n_avg = HBAR * params.OM_small * (n_averages + 0.5) / kB
 
-iter_nums = [1, 50, 100, 200]
+iter_nums = [0, 50, 100, 200]
 energy_levels = np.arange(n)
 
 colors = ["#CCCCCC", "#969696", "#4D4D4D", "#E41A1C"]
@@ -146,11 +146,11 @@ ax.grid(True, which="major", linestyle=":", linewidth=0.6, alpha=0.45)
 ax_ins = ax.inset_axes([0.29, 0.32, 0.65, 0.6])  # position similar to PLOT2
 
 for i, it in enumerate(iter_nums):
-    T_fit = temps_n_avg[it - 1]
+    T_fit = T_muK * 1e-6 if it == 0 else temps_n_avg[it - 1]
     rho_th = get_rho_T0(params, T_fit)
 
     y_fit = np.diag(rho_th)[energy_levels]
-    y_data = dms[it - 1][energy_levels]
+    y_data = y_fit if it == 0 else dms[it - 1][energy_levels]
     color = colors[i]
 
     m_data = y_data > 0
@@ -185,7 +185,7 @@ temp_handles = [
     for i in range(len(iter_nums))
 ]
 temp_labels = [
-    rf"$T_{{{it}}}={temps_n_avg[it-1]/1e-6:.1f}\,\mu\mathrm{{K}}$"
+    rf"$T_{{{it}}}={T_muK if it == 0 else temps_n_avg[it-1]/1e-6:.1f}\,\mu\mathrm{{K}}$"
     for it in iter_nums
 ]
 

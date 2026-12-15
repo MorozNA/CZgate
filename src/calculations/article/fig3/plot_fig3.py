@@ -104,9 +104,7 @@ ax.legend(
     bbox_to_anchor=(0.07, 0.04)  # (x, y) in axes coords
 )
 
-fig.savefig(path + "figure3.png",
-            bbox_inches="tight", facecolor="white")
-fig.savefig(path + "figure3.pdf",
-            bbox_inches="tight", facecolor="white")
+fig.savefig(path + "fig3.png", bbox_inches="tight", facecolor="white")
+fig.savefig(path + "fig3.pdf", bbox_inches="tight", facecolor="white")
 
 plt.show()
