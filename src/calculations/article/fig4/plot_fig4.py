@@ -147,4 +147,5 @@ ax.legend(
 
 fig.savefig("data/tau/w1.5/fig4.pdf", bbox_inches="tight", facecolor="white")
 fig.savefig("data/tau/w1.5/fig4.png", dpi=300, bbox_inches="tight", facecolor="white")
+fig.savefig("data/tau/w1.5/fig4.svg", dpi=300, bbox_inches="tight")
 plt.show()
